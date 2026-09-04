@@ -130,7 +130,7 @@ A tab separated metadata file, contains the plant leaf metadata and class inform
 
 ### `requirements.txt`
 
-Contains the Python packages required to run the project.
+Contains the required python packages
 
 
 ## Results
@@ -142,7 +142,7 @@ TThe trained CNN achieved an overall test accuracy of 85% on 315 test images.
 
 Metric	Score
 Test Accuracy	0.85
-Test Loss	0.46
+Test Loss	    0.46
 Macro Precision	0.86
 Macro Recall	0.85
 Macro F1-score	0.84
@@ -150,11 +150,11 @@ Weighted F1-score	0.85
 
 
 The model achieved an F1-score of 1.00 for:
-
 Chinese redbud, Crape myrtle / Crepe myrtle, Glossy Privet, deodar, true indigo
+
 Some classes were more difficult to distinguish, particularly Japanese Flowering Cherry, which achieved an F1-score of 0.35, and peach, with an F1-score of 0.53
 ```
 
 ## Author
 
-**Ankitha Shanbhag**
+**Ankitha**
