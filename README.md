@@ -23,7 +23,8 @@ The FLAVIA dataset can be downloaded from:
 * [FLAVIA Dataset](http://flavia.sourceforge.net/)
 * [FLAVIA Leaf Image Dataset on SourceForge](https://sourceforge.net/projects/flavia/files/Leaf%20Image%20Dataset/1.0/Leaves.tar.bz2/download)
 
-The dataset contains images belonging to **32 plant species**.
+The raw dataset contains images belonging to **32 plant species**.
+Create a labelled dataset using labels.csv
 
 The images are divided into:
 
@@ -38,12 +39,12 @@ After preparing the dataset, the expected directory structure is:
 ```text
 dataset/
 ├── train/
-│   ├── class_1/
-│   ├── class_2/
+│   ├── Anhui Barberry'/
+│   ├── Beale's barberry/
 │   └── ...
 ├── validation/
-│   ├── class_1/
-│   ├── class_2/
+│   ├── Anhui Barberry'/
+│   ├── Beale's barberry/
 │   └── ...
 └── test/
     ├── class_1/
@@ -57,11 +58,6 @@ The dataset images are not included in this repository.
 
 The CNN uses convolutional layers followed by batch normalization and max-pooling layers. Fully connected layers are used for final classification.
 
-The input images are resized to:
-
-```text
-256 × 256 × 3
-```
 
 Training images are augmented using:
 
@@ -72,7 +68,6 @@ Training images are augmented using:
 * Rotation
 * Zoom
 
-Validation and test images are only rescaled.
 
 ## Training
 
@@ -131,7 +126,7 @@ Contains the complete Python implementation for:
 
 ### `labels.csv`
 
-Contains the plant leaf metadata and class information used during dataset preparation.
+A tab separated metadata file, contains the plant leaf metadata and class information used during dataset preparation.
 
 ### `requirements.txt`
 
@@ -143,8 +138,21 @@ Contains the Python packages required to run the project.
 Test performance obtained from the trained CNN:
 
 ```text
-Test Accuracy: 0.85
-Test Loss: 0.46
+TThe trained CNN achieved an overall test accuracy of 85% on 315 test images.
+
+Metric	Score
+Test Accuracy	0.85
+Test Loss	0.46
+Macro Precision	0.86
+Macro Recall	0.85
+Macro F1-score	0.84
+Weighted F1-score	0.85
+
+
+The model achieved an F1-score of 1.00 for:
+
+Chinese redbud, Crape myrtle / Crepe myrtle, Glossy Privet, deodar, true indigo
+Some classes were more difficult to distinguish, particularly Japanese Flowering Cherry, which achieved an F1-score of 0.35, and peach, with an F1-score of 0.53
 ```
 
 ## Author
